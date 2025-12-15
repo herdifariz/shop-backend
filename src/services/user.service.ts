@@ -154,3 +154,29 @@ export const SDeleteUser = async (id: string) => {
     throw error;
   }
 };
+
+export const SGetUserById = async (id: string) => {
+  try {
+    const user = await prisma.user.findFirst({
+      where: { id, deletedAt: null },
+    });
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    return {
+      status: true,
+      message: "User fetched successfully",
+      data: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+      },
+    };
+  } catch (error) {
+    throw error;
+  }
+};

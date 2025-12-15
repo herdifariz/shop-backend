@@ -80,6 +80,10 @@ export const CUpdateProduct = async (
 ): Promise<void> => {
   try {
     const { id } = req.params;
+    if (!id) {
+      res.status(400).json({ message: "Product ID is required" });
+      return;
+    }
 
     const { name, price, stock } = req.body;
     const result = await prisma.product.update({
